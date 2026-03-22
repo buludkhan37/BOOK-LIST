@@ -1,0 +1,86 @@
+<div class="page-header">
+  <h1>{{ isNew() ? 'Новая книга' : 'Карточка книги' }}</h1>
+  <p-button label="Назад к списку" icon="pi pi-arrow-left" [outlined]="true" (onClick)="goBack()" />
+</div>
+
+<p-card>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="title">Название</label>
+        <input id="title" pInputText formControlName="title" />
+        @if (form.controls.title.invalid && form.controls.title.touched) {
+          <small class="error">Название обязательно</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="authorId">Автор</label>
+        <p-select
+          id="authorId"
+          [options]="authors()"
+          formControlName="authorId"
+          optionLabel="name"
+          optionValue="id"
+          placeholder="Выберите автора"
+        />
+        @if (form.controls.authorId.invalid && form.controls.authorId.touched) {
+          <small class="error">Автор обязателен</small>
+        }
+      </div>
+
+      <div class="form-field full-width">
+        <label for="description">Описание</label>
+        <textarea id="description" pTextarea formControlName="description" rows="4"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="pages">Число страниц</label>
+        <p-inputnumber id="pages" formControlName="pages" [min]="1" [showButtons]="true" />
+        @if (form.controls.pages.invalid && form.controls.pages.touched) {
+          <small class="error">Укажите число страниц (мин. 1)</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="language">Язык</label>
+        <p-select
+          id="language"
+          [options]="languageOptions"
+          formControlName="language"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Выберите язык"
+        />
+        @if (form.controls.language.invalid && form.controls.language.touched) {
+          <small class="error">Язык обязателен</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="genre">Жанр</label>
+        <input id="genre" pInputText formControlName="genre" />
+        @if (form.controls.genre.invalid && form.controls.genre.touched) {
+          <small class="error">Жанр обязателен</small>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <p-button
+        type="submit"
+        [label]="isNew() ? 'Создать' : 'Сохранить'"
+        icon="pi pi-check"
+        [disabled]="form.invalid || saving()"
+        [loading]="saving()"
+      />
+      <p-button
+        label="Отмена"
+        icon="pi pi-times"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="goBack()"
+      />
+    </div>
+  </form>
+</p-card>

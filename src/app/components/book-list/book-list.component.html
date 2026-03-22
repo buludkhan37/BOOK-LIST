@@ -1,0 +1,111 @@
+<div class="page-header">
+  <h1>Книги</h1>
+  <p-button label="Добавить книгу" icon="pi pi-plus" (onClick)="createBook()" />
+</div>
+
+<div class="filters">
+  <div class="filter-item">
+    <label>Поиск</label>
+    <input
+      pInputText
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+      placeholder="По названию и описанию..."
+    />
+  </div>
+
+  <div class="filter-item">
+    <label>Автор</label>
+    <p-multiselect
+      [options]="authors()"
+      [ngModel]="selectedAuthorIds()"
+      (ngModelChange)="selectedAuthorIds.set($event)"
+      optionLabel="name"
+      optionValue="id"
+      placeholder="Выберите авторов"
+      [showClear]="true"
+    />
+  </div>
+
+  <div class="filter-item">
+    <label>Язык</label>
+    <p-multiselect
+      [options]="languageOptions"
+      [ngModel]="selectedLanguages()"
+      (ngModelChange)="selectedLanguages.set($event)"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Выберите языки"
+      [showClear]="true"
+    />
+  </div>
+
+  <div class="filter-item">
+    <label>Страниц</label>
+    <p-inputgroup>
+      <p-inputnumber
+        [ngModel]="pagesFrom()"
+        (ngModelChange)="pagesFrom.set($event)"
+        placeholder="От"
+        [min]="0"
+        [showButtons]="false"
+      />
+      <p-inputgroup-addon>—</p-inputgroup-addon>
+      <p-inputnumber
+        [ngModel]="pagesTo()"
+        (ngModelChange)="pagesTo.set($event)"
+        placeholder="До"
+        [min]="0"
+        [showButtons]="false"
+      />
+    </p-inputgroup>
+  </div>
+
+  <div class="filter-item">
+    <label>Жанр</label>
+    <p-select
+      [options]="genreOptions"
+      [ngModel]="selectedGenre()"
+      (ngModelChange)="selectedGenre.set($event)"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Выберите жанр"
+      [showClear]="true"
+    />
+  </div>
+</div>
+
+<p-table
+  [value]="books()"
+  [loading]="loading()"
+  [paginator]="true"
+  [rows]="10"
+  [rowHover]="true"
+  styleClass="p-datatable-striped"
+  selectionMode="single"
+  (onRowSelect)="onRowSelect($event)"
+>
+  <ng-template #header>
+    <tr>
+      <th>Название</th>
+      <th>Автор</th>
+      <th>Страниц</th>
+      <th>Язык</th>
+      <th>Жанр</th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-book>
+    <tr [pSelectableRow]="book" class="cursor-pointer">
+      <td>{{ book.title }}</td>
+      <td>{{ book.authorName }}</td>
+      <td>{{ book.pages }}</td>
+      <td>{{ book.language }}</td>
+      <td>{{ book.genre }}</td>
+    </tr>
+  </ng-template>
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="5" class="text-center">Книги не найдены</td>
+    </tr>
+  </ng-template>
+</p-table>
